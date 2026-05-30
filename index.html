@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coca-Cola Dünyası | Çeşitler ve Lezzetler</title>
+    <style>
+        /* Modern ve Temiz Tasarım Ayarları */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigasyon Barı */
+        header {
+            background-color: #e31837; /* Coca-Cola Kırmızısı */
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hero (Giriş) Bölümü */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 380px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Ana İçerik ve Kartlar */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+            font-size: 32px;
+            color: #e31837;
+            position: relative;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background-color: #e31837;
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* Ürün Kartı Stilleri */
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.12);
+        }
+
+        .card-badge {
+            background-color: #e31837;
+            color: white;
+            padding: 6px 14px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            border-radius: 20px;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .card-image-wrapper {
+            position: relative;
+            background-color: #ffffff;
+            height: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .card-img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.06);
+        }
+
+        .card-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #111;
+            font-weight: 700;
+        }
+
+        .card-description {
+            font-size: 14.5px;
+            color: #555;
+            margin-bottom: 15px;
+            flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Alt Bilgi (Footer) */
+        footer {
+            background-color: #111;
+            color: #aaa;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 80px;
+            font-size: 13.5px;
+            border-top: 4px solid #e31837;
+        }
+
+        footer strong {
+            color: #fff;
+        }
+
+        /* Mobil Uyumluluk */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            .hero-content p {
+                font-size: 15px;
+            }
+            .container {
+                margin: 30px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="logo">Coca-Cola Koleksiyonu</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Sihri Hisset</h1>
+            <p>Dünyanın en sevilen ferahlatıcı lezzetinin birbirinden farklı, orijinal ve ikonik çeşitlerini keşfedin.</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <h2 class="section-title">Efsanevi Çeşitler</h2>
+        
+        <div class="grid">
+            
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <span class="card-badge">Klasik</span>
+                    <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=500&q=80" alt="Coca-Cola Original Taste" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Coca-Cola Original Taste</h3>
+                    <p class="card-description">1886 yılından beri değişmeyen formülüyle, dünyanın bir numaralı, zamansız ve ikonik ferahlığı.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <span class="card-badge" style="background-color: #58111A;">Meyveli</span>
+                    <img src="https://images.unsplash.com/photo-1629450646452-f3d321de67cf?auto=format&fit=crop&w=500&q=80" alt="Coca-Cola Cherry" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Coca-Cola Cherry</h3>
+                    <p class="card-description">Klasik Coca-Cola lezzetinin tatlı, canlandırıcı ve enfes doğal vişne aromasıyla buluştuğu harika lezzet.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <span class="card-badge" style="background-color: #000;">Şekersiz</span>
+                    <img src="https://images.unsplash.com/photo-1695642874136-bd13d7d74542?auto=format&fit=crop&w=500&q=80" alt="Coca-Cola Zero Sugar" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Coca-Cola Zero Sugar</h3>
+                    <p class="card-description">Sıfır şeker ve sıfır kalori ile orijinal Coca-Cola tadına en yakın, maksimum ferahlık sunan efsanevi alternatif.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <span class="card-badge" style="background-color: #dfba73; color: #000;">Egzotik</span>
+                    <img src="https://images.unsplash.com/photo-1567103472667-6898f3a79cf2?auto=format&fit=crop&w=500&q=80" alt="Coca-Cola Vanilla" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Coca-Cola Vanilla</h3>
+                    <p class="card-description">Yumuşak, kremsi ve zengin vanilya notalarının Coca-Cola asidiyle birleştiği benzersiz gurme içim deneyimi.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image-wrapper">
+                    <span class="card-badge" style="background-color: #4CAF50;">Narenciye</span>
+                    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=500&q=80" alt="Coca-Cola Lime" class="card-img">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Coca-Cola Lime</h3>
+                    <p class="card-description">Taze misket limonunun (Lime) o keskin, canlandırıcı ekşiliğiyle zenginleştirilmiş buz gibi ultra ferah tat.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Hayran Sayfası Tasarımı. Tüm hakları saklıdır.</p>
+        <p style="margin-top: 5px;"><strong>Coca-Cola</strong> markası The Coca-Cola Company'e aittir.</p>
+    </footer>
+
+</body>
+</html>
